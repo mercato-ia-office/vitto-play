@@ -119,12 +119,9 @@ h1{margin:0;font-size:1.35rem;letter-spacing:.04em;line-height:1.15}
 .panel ul{margin:0;padding-left:20px;line-height:1.6}
 @media (max-aspect-ratio:1/1){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{flex-direction:column}.build{width:auto;flex-direction:row}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#rot{display:none;position:fixed;inset:0;z-index:9999;background:#EAF3FB;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;font-size:2rem;font-weight:700}
-@media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
 </style>
 </head>
 <body>
-<div id="rot" aria-live="polite"><div style="font-size:5rem">📱↻</div>GIRÁ EL CELULAR<div style="font-size:1rem;font-weight:400">o tocá acá</div></div>
 <div id="app"><div class="big"><h1>VITTO PLAY</h1></div></div>
 <script>
 {
@@ -487,7 +484,6 @@ function mchips(g){return '<div class="chips">'+g.keys.map(k=>{const l=lv(k);con
 splash();
 }
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-document.getElementById('rot').addEventListener('click',async()=>{try{if(!matchMedia('(display-mode: standalone)').matches&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}});
 </script>
 </body>
 </html>
