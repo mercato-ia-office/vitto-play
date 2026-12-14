@@ -194,7 +194,7 @@ function top(left,mid,right){return '<div class="top">'+left+'<div class="dots">
 function bubble(text,big){return '<div class="say">'+IC.bloqui+'<div class="bubble"><h1'+(big?' style="font-size:'+big+'"':'')+'>'+text+'</h1><button class="spk" data-a="spk" aria-label="Escuchar de nuevo">'+IC.spk+'</button></div></div>'}
 
 function splash(){
-  H={start(){tone(1,.01);say(S.world?'¡Hola! ¡Vamos a jugar!':'¡Hola! Soy Bloqui. ¿A qué mundo vamos?');!S.world?worlds():(ORDER.flat().every(id=>S.done[id])||Object.keys(S.mast).length?camino():map())}};
+  H={start(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}tone(1,.01);say(S.world?'¡Hola! ¡Vamos a jugar!':'¡Hola! Soy Bloqui. ¿A qué mundo vamos?');!S.world?worlds():(ORDER.flat().every(id=>S.done[id])||Object.keys(S.mast).length?camino():map())}};
   app.innerHTML='<div class="big">'+IC.bloqui+'<h1>VITTO PLAY</h1><button class="go" data-a="start" style="font-size:2rem;padding:.8rem 3rem">¡A JUGAR!</button><p id="nv" style="font-size:.8rem;color:#4A5570;max-width:30rem;margin:0"></p></div>';
   setTimeout(()=>{const n=document.getElementById('nv');if(n&&!V&&!TT)n.textContent='Para adultos: este aparato no tiene una voz en español instalada, así que el juego no va a hablar. Subí el volumen, sacá el modo silencio y revisá la voz del sistema en Ajustes.'},2500);
 }
