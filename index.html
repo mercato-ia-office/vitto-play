@@ -119,9 +119,12 @@ h1{margin:0;font-size:1.35rem;letter-spacing:.04em;line-height:1.15}
 .panel ul{margin:0;padding-left:20px;line-height:1.6}
 @media (max-aspect-ratio:1/1){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{flex-direction:column}.build{width:auto;flex-direction:row}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#rot{display:none;position:fixed;inset:0;z-index:9999;background:#EAF3FB;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;font-size:2rem;font-weight:700}
+@media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
 </style>
 </head>
 <body>
+<div id="rot" aria-live="polite"><div style="font-size:5rem">📱↻</div>GIRÁ EL CELULAR</div>
 <div id="app"><div class="big"><h1>VITTO PLAY</h1></div></div>
 <script>
 {
